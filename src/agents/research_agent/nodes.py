@@ -7,7 +7,7 @@ from src.agents.research_agent.states import ResearcherState
 from src.agents.research_agent.prompts import research_agent_prompt, compress_research_system_prompt, compress_research_human_message
 from dotenv import load_dotenv
 import os
-from src.agents.scope.utils import get_today_str
+from src.agents.utils.utils import get_today_str
 
 
 load_dotenv(override=True)

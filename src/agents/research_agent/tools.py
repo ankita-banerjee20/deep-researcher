@@ -9,17 +9,13 @@ from dotenv import load_dotenv
 import os
 from src.agents.research_agent.states import Summary
 from src.agents.research_agent.prompts import summarize_webpage_prompt
+from src.agents.utils.utils import get_today_str
 
 
 load_dotenv(override=True)
 groq_api_key = os.getenv("groq_api_key")
 tavily_api_key = os.getenv("TAVILY_API_KEY")
 
-
-
-def get_today_str() -> str:
-    """Get current date in a human-readable format."""
-    return datetime.now().strftime("%a %b %-d, %Y")
 
 
 

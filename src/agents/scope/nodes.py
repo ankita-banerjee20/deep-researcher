@@ -7,7 +7,7 @@ from src.agents.scope.prompts import clarify_with_user_instructions, transform_m
 from langgraph.graph import END
 from dotenv import load_dotenv
 import os
-from src.agents.scope.utils import get_today_str
+from src.agents.utils.utils import get_today_str
 
 
 load_dotenv(override=True)
