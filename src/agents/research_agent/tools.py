@@ -10,7 +10,7 @@ import os
 from src.agents.research_agent.states import Summary
 from src.agents.research_agent.prompts import summarize_webpage_prompt
 from src.agents.utils.utils import get_today_str
-
+from src.agents.services import summarization_model
 
 load_dotenv(override=True)
 groq_api_key = os.getenv("groq_api_key")
@@ -33,10 +33,10 @@ def get_current_dir() -> Path:
         return Path.cwd()
 
 
-summarization_model = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    api_key=groq_api_key
-)
+# summarization_model = ChatGroq(
+#     model="llama-3.3-70b-versatile",
+#     api_key=groq_api_key
+# )
 
 tavily_client = TavilyClient(api_key=tavily_api_key)
 

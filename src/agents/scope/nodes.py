@@ -1,24 +1,12 @@
 from typing_extensions import Literal
 from langchain_core.messages import HumanMessage, AIMessage, get_buffer_string
 from langgraph.types import Command
-from langchain_groq import ChatGroq
 from src.agents.scope.states import AgentState, ClarifyWithUser, ResearchQuestion
 from src.agents.scope.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt
 from langgraph.graph import END
-from dotenv import load_dotenv
-import os
 from src.agents.utils.utils import get_today_str
+from src.agents.services import model
 
-
-load_dotenv(override=True)
-groq_api_key = os.getenv("groq_api_key")
-
-
-
-model = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    api_key=groq_api_key
-)
 
 
 def clarify_with_user(state: AgentState) -> Command[Literal["write_research_brief", "__end__"]]:

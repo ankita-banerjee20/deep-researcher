@@ -2,19 +2,8 @@ from langchain_core.messages import HumanMessage
 from src.agents.utils.utils import get_today_str
 from src.agents.report_generator.prompts import final_report_generation_prompt
 from src.agents.scope.states import AgentState
-from langchain_groq import ChatGroq
-from dotenv import load_dotenv
-import os
+from src.agents.services import writer_model
 
-
-load_dotenv(override=True)
-groq_api_key = os.getenv("groq_api_key")
-
-
-writer_model = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=groq_api_key
-)
 
 
 def final_report_generation(state: AgentState):

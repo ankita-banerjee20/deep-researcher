@@ -1,20 +1,15 @@
 from langchain_core.messages import AnyMessage
 from typing_extensions import Literal
-from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, AnyMessage ,SystemMessage, ToolMessage ,filter_messages
 from langgraph.types import Command
 from langgraph.graph import END
-from dotenv import load_dotenv
-import os
 from src.agents.research_supervisor.tools import ConductResearch, ResearchComplete, think_tool
 from src.agents.research_supervisor.states import SupervisorState
 from src.agents.research_supervisor.prompts import lead_researcher_prompt
 from src.agents.research_agent.graph import researcher_agent
 from src.agents.utils.utils import get_today_str
+from src.agents.services import supervisor_model
 
-
-load_dotenv(override=True)
-groq_api_key = os.getenv("groq_api_key")
 
 
 def get_notes_from_tool_calls(messages: list[AnyMessage]) -> list[str]:
@@ -37,10 +32,7 @@ def get_notes_from_tool_calls(messages: list[AnyMessage]) -> list[str]:
 
 
 supervisor_tools = [ConductResearch, ResearchComplete, think_tool]
-supervisor_model = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=groq_api_key
-)
+
 
 supervisor_model_with_tools = supervisor_model.bind_tools(supervisor_tools)
 

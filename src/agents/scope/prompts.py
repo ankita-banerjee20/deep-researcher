@@ -89,5 +89,7 @@ transform_messages_into_research_topic_prompt = ChatPromptTemplate.from_template
     - For academic or scientific queries, prefer linking directly to the original paper or official journal publication rather than survey papers or secondary summaries.
     - For people, try linking directly to their LinkedIn profile, or their personal website if they have one.
     - If the query is in a specific language, prioritize sources published in that language.
+
+    7. Output should follow ResearchQuestion pydantic model format. The model contains only `research_brief` key.
 """
 )

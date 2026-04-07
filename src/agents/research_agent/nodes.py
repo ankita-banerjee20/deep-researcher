@@ -1,17 +1,11 @@
 from typing_extensions import Literal
-from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage, filter_messages
 from src.agents.research_agent.tools import tavily_search, think_tool
-from langchain_groq import ChatGroq
 from src.agents.research_agent.states import ResearcherState
 from src.agents.research_agent.prompts import research_agent_prompt, compress_research_system_prompt, compress_research_human_message
-from dotenv import load_dotenv
-import os
 from src.agents.utils.utils import get_today_str
+from src.agents.services import model, compress_model
 
-
-load_dotenv(override=True)
-groq_api_key = os.getenv("groq_api_key")
 
 
 
@@ -19,21 +13,7 @@ tools = [tavily_search, think_tool]
 tools_by_name = {tool.name: tool for tool in tools}
 
 
-model = ChatGroq(
-    model="openai/gpt-oss-120b",
-    api_key=groq_api_key
-)
-
 model_with_tools = model.bind_tools(tools)
-
-summarization_model = ChatGroq(
-    model="meta-llama/llama-4-scout-17b-16e-instruct",
-    api_key=groq_api_key
-)
-compress_model = ChatGroq(
-    model = "llama-3.3-70b-versatile",
-    api_key=groq_api_key
-)
 
 
 
