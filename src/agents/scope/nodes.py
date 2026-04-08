@@ -2,10 +2,10 @@ from typing_extensions import Literal
 from langchain_core.messages import HumanMessage, AIMessage, get_buffer_string
 from langgraph.types import Command
 from src.agents.scope.states import AgentState, ClarifyWithUser, ResearchQuestion
-from src.agents.scope.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt
+from src.agents.scope.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt, final_report_generation_prompt
 from langgraph.graph import END
 from src.agents.utils.utils import get_today_str
-from src.agents.services import model
+from src.agents.services import model, writer_model
 
 
 
@@ -63,4 +63,30 @@ def write_research_brief(state: AgentState):
     return {
         "research_brief": response.research_brief,
         "supervisor_messages": [HumanMessage(content=f"{response.research_brief}.")]
+    }
+
+
+
+def final_report_generation(state: AgentState):
+    """
+    Final report generation node.
+    
+    Synthesizes all research findings into a comprehensive final report
+    """
+    
+    notes = state.get("notes", [])
+    
+    findings = "\n".join(notes)
+
+    final_report_prompt = final_report_generation_prompt.format(
+        research_brief=state.get("research_brief", ""),
+        findings=findings,
+        date=get_today_str()
+    )
+    
+    final_report = writer_model.invoke([HumanMessage(content=final_report_prompt)])
+    
+    return {
+        "final_report": final_report.content, 
+        "messages": ["Here is the final report: " + final_report.content],
     }
