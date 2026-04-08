@@ -1,8 +1,8 @@
 from typing_extensions import Literal
 from langchain_core.messages import HumanMessage, AIMessage, get_buffer_string
 from langgraph.types import Command
-from src.agents.scope.states import AgentState, ClarifyWithUser, ResearchQuestion
-from src.agents.scope.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt, final_report_generation_prompt
+from src.agents.full_agent.states import AgentState, ClarifyWithUser, ResearchQuestion
+from src.agents.full_agent.prompts import clarify_with_user_instructions, transform_messages_into_research_topic_prompt, final_report_generation_prompt
 from langgraph.graph import END
 from src.agents.utils.utils import get_today_str
 from src.agents.services import model, writer_model
