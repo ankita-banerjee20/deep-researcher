@@ -1,6 +1,11 @@
 from langchain.chat_models import init_chat_model
 from tavily import TavilyClient
+from dotenv import load_dotenv
 
+
+load_dotenv()
+
+tavily_api_key = "TAVILY_API_KEY"
 
 # Initialize model
 model = init_chat_model(
@@ -42,4 +47,4 @@ writer_model = init_chat_model(
 )
 
 # Initialize web search client
-web_search_client = TavilyClient()
+web_search_client = TavilyClient(api_key=tavily_api_key)
